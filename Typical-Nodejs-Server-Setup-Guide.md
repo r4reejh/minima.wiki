@@ -29,6 +29,11 @@ sudo service nginx restart
 ```
 sudo wget https://dl.eff.org/certbot-auto -O /usr/sbin/certbot-auto
 sudo chmod a+x /usr/sbin/certbot-auto
-sudo certbot --nginx -d example.com -d www.example.com
+sudo certbot-auto --nginx -d example.com -d www.example.com
 ```
 
+## Auto generate letsencrypt certificate
+Add to crontab:
+```
+0 2 * * * sudo /usr/sbin/certbot-auto -q renew
+```
